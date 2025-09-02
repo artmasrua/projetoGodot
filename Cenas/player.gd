@@ -1,0 +1,39 @@
+extends Area2D
+
+signal pontua
+@export var speed: float = 100.0
+var screen_size: Vector2
+var start_position: Vector2 = Vector2(640, 690)
+
+func _ready(): 
+	screen_size = get_viewport_rect().size
+	position = start_position
+
+func _process(delta):
+	var velocity = Vector2.ZERO
+	
+	if Input.is_action_pressed("ui_up"):
+		velocity.y -= 1
+	if Input.is_action_pressed("ui_down"):
+		velocity.y += 1
+	
+	if velocity != Vector2.ZERO:
+		velocity = velocity.normalized() * speed
+
+	position += velocity * delta
+	position.y = clamp(position.y, 0.0, screen_size.y)
+
+	if velocity.y > 0:
+		$Animation.play("baixo")
+	elif velocity.y < 0:
+		$Animation.play("cima")
+	else:
+		$Animation.stop()
+
+func _on_body_entered(body):
+	if body.name == "LinhaDeChegada":
+		emit_signal("pontua")
+		position = start_position
+	else:
+		$Audio.play()
+		position = start_position

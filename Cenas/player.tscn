@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3 uid="uid://dsxvjunb2ioi3"]
+
+[ext_resource type="Script" uid="uid://cq40ux3l7loac" path="res://Cenas/player.gd" id="1_e2nbm"]
+[ext_resource type="Texture2D" uid="uid://dlye6hydpmy0f" path="res://Material Freeway/Material Freeway/galinha/baixo/sprite_0.png" id="2_ybr15"]
+[ext_resource type="Texture2D" uid="uid://cbtgfdnd2jeah" path="res://Material Freeway/Material Freeway/galinha/baixo/sprite_1.png" id="3_4q8k4"]
+[ext_resource type="Texture2D" uid="uid://hiwv3lhvmywv" path="res://Material Freeway/Material Freeway/galinha/baixo/sprite_2.png" id="4_2enhl"]
+[ext_resource type="Texture2D" uid="uid://b3prkgknop1mw" path="res://Material Freeway/Material Freeway/galinha/cima/sprite_0.png" id="5_ruciq"]
+[ext_resource type="Texture2D" uid="uid://cete5hb2fcpxg" path="res://Material Freeway/Material Freeway/galinha/cima/sprite_1.png" id="6_yk6xx"]
+[ext_resource type="Texture2D" uid="uid://cxhya3dll0dk" path="res://Material Freeway/Material Freeway/galinha/cima/sprite_2.png" id="7_bb2x8"]
+[ext_resource type="AudioStream" uid="uid://by7ho2ob0ufmj" path="res://Material Freeway/Material Freeway/sons/colide.wav" id="8_60xba"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2c22q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ybr15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4q8k4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2enhl")
+}],
+"loop": true,
+"name": &"baixo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ruciq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yk6xx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bb2x8")
+}],
+"loop": true,
+"name": &"cima",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vlk8b"]
+radius = 16.1245
+
+[node name="Player" type="Area2D"]
+collision_mask = 6
+script = ExtResource("1_e2nbm")
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_2c22q")
+animation = &"baixo"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_vlk8b")
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_60xba")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
