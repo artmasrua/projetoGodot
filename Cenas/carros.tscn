@@ -134,7 +134,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qppbq"]
 size = Vector2(40, 60.0001)
 
-[node name="Carros" type="RigidBody2D"]
+[node name="CarrosDireita" type="RigidBody2D"]
 rotation = 1.5708
 scale = Vector2(0.2, 0.2)
 collision_layer = 4

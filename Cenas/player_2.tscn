@@ -1,0 +1,96 @@
+[gd_scene load_steps=17 format=3 uid="uid://lfehqalplsgl"]
+
+[ext_resource type="Script" uid="uid://dsfg4ydm6dht0" path="res://Cenas/player_2.gd" id="1_4aom4"]
+[ext_resource type="Texture2D" uid="uid://c3nk0wrkvt6mq" path="res://pokemons/squirtle/baixo/Squirtle_baixo0.png" id="2_ro1pu"]
+[ext_resource type="Texture2D" uid="uid://darr2yu4txcla" path="res://pokemons/squirtle/baixo/Squirtle_baixo1.png" id="3_wria0"]
+[ext_resource type="Texture2D" uid="uid://cjhqu2p27opn1" path="res://pokemons/squirtle/baixo/Squirtle_baixo2.png" id="4_qsqf0"]
+[ext_resource type="Texture2D" uid="uid://x1kfgadq4k4r" path="res://pokemons/squirtle/cima/Squirtle_cima0.png" id="5_tibwc"]
+[ext_resource type="Texture2D" uid="uid://tuug7vik0482" path="res://pokemons/squirtle/cima/Squirtle_cima1.png" id="6_0gems"]
+[ext_resource type="Texture2D" uid="uid://dye480vpmtr17" path="res://pokemons/squirtle/cima/Squirtle_cima2.png" id="7_ntlaq"]
+[ext_resource type="Texture2D" uid="uid://dx0whdalkeov" path="res://pokemons/squirtle/direita/Squirtle_dir0.png" id="8_eml4s"]
+[ext_resource type="Texture2D" uid="uid://be7c651qa482o" path="res://pokemons/squirtle/direita/Squirtle_dir1.png" id="9_te6g5"]
+[ext_resource type="Texture2D" uid="uid://ck0hifdu52vh0" path="res://pokemons/squirtle/direita/Squirtle_dir2.png" id="10_4aom4"]
+[ext_resource type="Texture2D" uid="uid://cuxeyd5stjviq" path="res://pokemons/squirtle/esquerda/Squirtle_esq0.png" id="11_lpjva"]
+[ext_resource type="Texture2D" uid="uid://ba7qbx3v4inm5" path="res://pokemons/squirtle/esquerda/Squirtle_esq1.png" id="12_2df0a"]
+[ext_resource type="Texture2D" uid="uid://ftm3hu04f0is" path="res://pokemons/squirtle/esquerda/Squirtle_esq2.png" id="13_jyycn"]
+[ext_resource type="AudioStream" uid="uid://by7ho2ob0ufmj" path="res://Material Freeway/Material Freeway/sons/colide.wav" id="14_iikal"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uppiy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ro1pu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wria0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qsqf0")
+}],
+"loop": true,
+"name": &"baixo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tibwc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0gems")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ntlaq")
+}],
+"loop": true,
+"name": &"cima",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_eml4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_te6g5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4aom4")
+}],
+"loop": true,
+"name": &"direita",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_lpjva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_2df0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_jyycn")
+}],
+"loop": true,
+"name": &"esquerda",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3t383"]
+radius = 17.0294
+
+[node name="Player2" type="Area2D"]
+collision_mask = 6
+script = ExtResource("1_4aom4")
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_uppiy")
+animation = &"baixo"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_3t383")
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_iikal")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

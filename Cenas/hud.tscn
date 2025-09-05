@@ -6,52 +6,123 @@
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_1pfdj")
 
-[node name="Placar" type="Label" parent="."]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -50.0
-offset_right = 50.0
-offset_bottom = 60.0
-grow_horizontal = 2
+[node name="LabelSquirtle" type="Label" parent="."]
+custom_minimum_size = Vector2(100, 60)
+offset_left = -7.0
+offset_top = -17.0
+offset_right = 153.0
+offset_bottom = 43.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_kgovw")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 15
+text = "Squirtle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreSquirtle" type="Label" parent="."]
+offset_left = 23.0
+offset_top = 8.0
+offset_right = 123.0
+offset_bottom = 68.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 23
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPikachu" type="Label" parent="."]
+custom_minimum_size = Vector2(100, 60)
+offset_left = 1147.0
+offset_top = -15.0
+offset_right = 1287.0
+offset_bottom = 45.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 15
+text = "Pikachu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScorePikachu" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -109.0
+offset_top = 8.0
+offset_right = -9.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 23
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Mensagem" type="Label" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -375.0
-offset_top = -30.0
-offset_right = 375.0
-offset_bottom = 30.0
+anchors_preset = -1
+anchor_left = 0.502
+anchor_top = 0.347
+anchor_right = 0.502
+anchor_bottom = 0.347
+offset_left = -375.56
+offset_top = -29.84
+offset_right = 374.44
+offset_bottom = 30.16
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_kgovw")
 theme_override_font_sizes/font_size = 32
 text = "Parabéns! voce venceu"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="."]
-anchors_preset = 8
+[node name="MensagemVencedor" type="Label" parent="."]
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.454
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = 60.0
-offset_right = 150.0
-offset_bottom = 120.0
+anchor_bottom = 0.454
+offset_left = -374.0
+offset_top = -29.88
+offset_right = 376.0
+offset_bottom = 30.12
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 30
+text = "Vencedor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.565
+anchor_right = 0.5
+anchor_bottom = 0.565
+offset_left = -149.0
+offset_top = -29.8
+offset_right = 151.0
+offset_bottom = 30.2
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_kgovw")
 theme_override_font_sizes/font_size = 28
 text = "Reiniciar"
+
+[node name="Tempo" type="Label" parent="."]
+offset_left = 625.0
+offset_right = 665.0
+offset_bottom = 23.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 23
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

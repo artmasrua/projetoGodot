@@ -3,7 +3,7 @@ extends Area2D
 signal pontua
 @export var speed: float = 100.0
 var screen_size: Vector2
-var start_position: Vector2 = Vector2(640, 690)
+var start_position: Vector2 = Vector2(935, 690)
 
 func _ready(): 
 	screen_size = get_viewport_rect().size
@@ -16,6 +16,10 @@ func _process(delta):
 		velocity.y -= 1
 	if Input.is_action_pressed("ui_down"):
 		velocity.y += 1
+	if Input.is_action_pressed("ui_left"):
+		velocity.x -= 1
+	if Input.is_action_pressed("ui_right"):
+		velocity.x += 1
 	
 	if velocity != Vector2.ZERO:
 		velocity = velocity.normalized() * speed
@@ -27,6 +31,10 @@ func _process(delta):
 		$Animation.play("baixo")
 	elif velocity.y < 0:
 		$Animation.play("cima")
+	elif velocity.x > 0:
+		$Animation.play("direita")
+	elif velocity.x < 0:
+		$Animation.play("esquerda")
 	else:
 		$Animation.stop()
 
